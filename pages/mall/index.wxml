@@ -1,0 +1,68 @@
+<view class="container">
+  <!-- 轮播图 -->
+  <swiper class="banner-swiper" indicator-dots autoplay circular>
+    <swiper-item>
+      <image src="/images/ganhan.gif" mode="aspectFill" class="banner-image"/>
+    </swiper-item>
+    <swiper-item>
+      <image src="/images/waijiaobu.png" mode="aspectFill" class="banner-image"/>
+    </swiper-item>
+    <swiper-item>
+      <image src="/images/hongmeng.png" mode="aspectFill" class="banner-image"/>
+    </swiper-item>
+  </swiper>
+
+  <!-- 顶部搜索栏 -->
+  <view class="search-container">
+    <view class="search-bar">
+      <icon type="search" size="16" color="#666"/>
+      <input type="text" placeholder="搜索商品" bindinput="onSearch" placeholder-class="search-placeholder"/>
+    </view>
+  </view>
+
+  <!-- 分类导航 -->
+  <scroll-view class="category-scroll" scroll-x enable-flex>
+    <view class="category-item {{currentCategory === '全部' ? 'active' : ''}}" 
+          bindtap="changeCategory" data-category="全部">
+      <text>全部</text>
+    </view>
+    <view class="category-item {{currentCategory === '数码' ? 'active' : ''}}" 
+          bindtap="changeCategory" data-category="数码">
+      <text>数码</text>
+    </view>
+    <view class="category-item {{currentCategory === '服装' ? 'active' : ''}}" 
+          bindtap="changeCategory" data-category="服装">
+      <text>服装</text>
+    </view>
+    <view class="category-item {{currentCategory === '食品' ? 'active' : ''}}" 
+          bindtap="changeCategory" data-category="食品">
+      <text>食品</text>
+    </view>
+  </scroll-view>
+
+  <!-- 商品列表 -->
+  <scroll-view class="goods-scroll" scroll-y enable-flex>
+    <view class="goods-container">
+      <view class="goods-item" wx:for="{{goodsList}}" wx:key="id">
+        <image class="goods-image" src="{{item.image}}" mode="aspectFill" bindtap="goToDetail" data-id="{{item.id}}"/>
+        <view class="goods-info">
+          <text class="goods-name">{{item.name}}</text>
+          <text class="goods-desc">{{item.description}}</text>
+          <view class="goods-bottom">
+            <view class="price-container">
+              <text class="price-symbol">¥</text>
+              <text class="goods-price">{{item.price}}</text>
+            </view>
+            <view class="action-buttons">
+              <button class="cart-btn" bindtap="addToCart" data-id="{{item.id}}">
+                <image src="/images/cart-add.png" mode="aspectFit" class="cart-icon"/>
+                加购
+              </button>
+              <button class="buy-btn" bindtap="buyNow" data-id="{{item.id}}">立即购买</button>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view> 

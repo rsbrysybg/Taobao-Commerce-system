@@ -1,0 +1,103 @@
+.container {
+  min-height: 100vh;
+  background: #f8f8f8;
+  padding: 20rpx;
+}
+
+.header {
+  padding: 30rpx;
+  background: #07c160;
+  color: #fff;
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+  padding: 20rpx 0;
+}
+
+.grid-item {
+  background: #fff;
+  padding: 30rpx;
+  border-radius: 12rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.05);
+}
+
+.grid-item image {
+  width: 80rpx;
+  height: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.grid-item text {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.stats-section {
+  background: #fff;
+  padding: 30rpx;
+  border-radius: 12rpx;
+  margin-top: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 30rpx;
+  color: #333;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30rpx;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 20rpx;
+  background: #f8f8f8;
+  border-radius: 8rpx;
+}
+
+.stat-item .num {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #07c160;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.stat-item .label {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.logout-section {
+  margin-top: 40rpx;
+  padding: 0 30rpx;
+}
+
+.logout-btn {
+  background: #fff;
+  color: #ff4d4f;
+  font-size: 32rpx;
+  padding: 20rpx 0;
+  border-radius: 40rpx;
+  border: 2rpx solid #ff4d4f;
+  font-weight: normal;
+}
+
+.logout-btn:active {
+  opacity: 0.8;
+} 

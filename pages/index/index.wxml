@@ -1,0 +1,17 @@
+<view class="container">
+  <view class="login-box">
+    <view class="login-type">
+      <text class="{{!isAdmin ? 'active' : ''}}" bindtap="switchLoginType">用户登录</text>
+      <text class="{{isAdmin ? 'active' : ''}}" bindtap="switchLoginType">管理员登录</text>
+    </view>
+    
+    <view class="input-group">
+      <input type="text" placeholder="请输入账号" model:value="{{username}}"/>
+      <input type="password" placeholder="请输入密码" model:value="{{password}}"/>
+    </view>
+    
+    <button class="login-btn" bindtap="handleLogin">
+      {{isAdmin ? '管理员登录' : '用户登录'}}
+    </button>
+  </view>
+</view> 

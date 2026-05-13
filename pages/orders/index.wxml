@@ -1,0 +1,35 @@
+<!--pages/orders/index.wxml-->
+<view class="container">
+  <view class="tabs">
+    <view class="tab" wx:for="{{statusTabs}}" wx:key="*this" data-status="{{item}}" bindtap="onSelectStatus">
+      <text class="tab-text {{activeStatus===item ? 'active' : ''}}">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="list">
+    <block wx:if="{{orders.length > 0}}">
+      <view class="order-card" wx:for="{{orders}}" wx:key="_id" bindtap="goDetail" data-id="{{item._id}}">
+        <view class="order-header">
+          <text class="order-status">{{item.status}}</text>
+          <text class="order-time">{{item.createTimeText}}</text>
+        </view>
+
+        <view class="order-body">
+          <image class="thumb" src="{{item.items.length ? item.items[0].image : '/images/empty-cart.png'}}" mode="aspectFill"/>
+          <view class="body-right">
+            <text class="title">{{item.items.length ? item.items[0].name : '订单商品'}}</text>
+            <text class="sub">共{{item.itemCount}}件</text>
+          </view>
+        </view>
+
+        <view class="order-footer">
+          <text class="total">合计：¥{{item.totalPrice}}</text>
+        </view>
+      </view>
+    </block>
+
+    <view class="empty" wx:else>
+      <text>暂无订单</text>
+    </view>
+  </view>
+</view>

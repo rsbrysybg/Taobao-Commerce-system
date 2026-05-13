@@ -1,0 +1,210 @@
+.container {
+  min-height: 100vh;
+  background: #f8f8f8;
+  padding-bottom: 100rpx;
+  position: relative;
+  scroll-behavior: smooth;
+}
+
+/* 搜索栏样式 */
+.search-container {
+  position: relative;
+  z-index: 100;
+  background: rgba(255,255,255,0.98);
+  padding: 20rpx 30rpx;
+  backdrop-filter: blur(10px);
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: #f7f7f7;
+  padding: 15rpx 25rpx;
+  border-radius: 35rpx;
+  border: 1rpx solid #eee;
+  transition: all 0.3s;
+}
+
+.search-bar icon {
+  margin-right: 10rpx;
+}
+
+.search-bar input {
+  flex: 1;
+  font-size: 28rpx;
+}
+
+.search-placeholder {
+  color: #999;
+}
+
+/* 分类导航样式 */
+.category-scroll {
+  position: relative;
+  z-index: 98;
+  background: rgba(255,255,255,0.98);
+  padding: 25rpx 0;
+}
+
+.category-item {
+  padding: 12rpx 35rpx;
+  margin: 0 10rpx;
+  font-size: 28rpx;
+  border-radius: 30rpx;
+  background: #f7f7f7;
+  transition: all 0.3s ease;
+}
+
+.category-item.active {
+  background: linear-gradient(135deg, #07c160, #0ab356);
+  box-shadow: 0 4rpx 8rpx rgba(7,193,96,0.2);
+}
+
+/* 商品列表样式 */
+.goods-scroll {
+  position: relative;
+  height: auto;
+}
+
+.goods-container {
+  padding: 20rpx;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.goods-item {
+  width: 345rpx;
+  margin-bottom: 25rpx;
+  border-radius: 16rpx;
+  background: #fff;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06);
+  transition: all 0.3s ease;
+}
+
+.goods-item:active {
+  transform: scale(0.97);
+}
+
+.goods-image {
+  width: 100%;
+  height: 345rpx;
+  border-radius: 16rpx 16rpx 0 0;
+}
+
+.goods-info {
+  padding: 24rpx;
+}
+
+.goods-name {
+  font-size: 28rpx;
+  line-height: 1.5;
+  margin-bottom: 12rpx;
+}
+
+.goods-desc {
+  font-size: 24rpx;
+  color: #999;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 15rpx;
+}
+
+.goods-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 15rpx;
+}
+
+.price-container {
+  display: flex;
+  align-items: baseline;
+}
+
+.price-symbol {
+  font-size: 24rpx;
+  color: #f44;
+  margin-right: 4rpx;
+}
+
+.goods-price {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #f44;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 10rpx;
+}
+
+.cart-btn, .buy-btn {
+  flex: 1;
+  height: 70rpx;
+  line-height: 70rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border-radius: 30rpx;
+  padding: 0;
+  margin: 0;
+}
+
+.cart-btn {
+  background: #fff5f5;
+  color: #f44;
+  border: 1rpx solid #ffeded;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 6rpx;
+}
+
+.buy-btn {
+  background: linear-gradient(135deg, #07c160, #0ab356);
+  box-shadow: 0 4rpx 8rpx rgba(7,193,96,0.2);
+  color: #fff;
+}
+
+.cart-badge {
+  position: absolute;
+  top: 0;
+  right: 50%;
+  transform: translateX(12rpx);
+  background: #f44;
+  color: #fff;
+  font-size: 20rpx;
+  padding: 2rpx 8rpx;
+  border-radius: 20rpx;
+  min-width: 28rpx;
+  text-align: center;
+}
+
+/* 轮播图样式 */
+.banner-swiper {
+  width: 100%;
+  height: 360rpx;
+  position: relative;
+  z-index: 99;
+}
+
+.banner-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 0 0 30rpx 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.1);
+}
+
+/* 添加过渡动画 */
+.banner-swiper,
+.search-container,
+.category-scroll {
+  transition: transform 0.3s ease;
+} 

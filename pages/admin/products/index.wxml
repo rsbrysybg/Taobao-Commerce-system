@@ -1,0 +1,82 @@
+<view class="container">
+  <!-- 搜索和添加按钮 -->
+  <view class="header">
+    <view class="search-bar">
+      <icon type="search" size="16"/>
+      <input type="text" placeholder="搜索商品" bindinput="onSearch"/>
+    </view>
+    <button class="add-btn" bindtap="showAddModal">添加商品</button>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="products-list">
+    <view class="product-item" wx:for="{{products}}" wx:key="_id">
+      <image class="product-image" src="{{item.image || '/images/default-product.png'}}" mode="aspectFill"/>
+      <view class="product-info">
+        <view class="product-name">{{item.name}}</view>
+        <view class="product-desc">{{item.description}}</view>
+        <view class="product-details">
+          <text class="price">¥{{item.price}}</text>
+          <text class="stock">库存: {{item.stock}}</text>
+        </view>
+        <view class="status-tag {{item.status === '上架' ? 'on-sale' : 'off-sale'}}">
+          {{item.status}}
+        </view>
+      </view>
+      <view class="action-buttons">
+        <button class="status-btn {{item.status === '上架' ? 'off-btn' : 'on-btn'}}" 
+                bindtap="toggleStatus" data-id="{{item._id}}" data-status="{{item.status}}">
+          {{item.status === '上架' ? '下架' : '上架'}}
+        </button>
+        <button class="edit-btn" bindtap="editProduct" data-id="{{item._id}}">编辑</button>
+        <button class="delete-btn" bindtap="deleteProduct" data-id="{{item._id}}">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加/编辑商品弹窗 -->
+  <view class="modal" wx:if="{{showModal}}">
+    <view class="modal-content">
+      <view class="modal-header">
+        <text>{{isEdit ? '编辑商品' : '添加商品'}}</text>
+        <icon type="clear" size="20" bindtap="hideModal"/>
+      </view>
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="label">商品名称<text class="required">*</text></text>
+          <input type="text" value="{{formData.name}}" placeholder="请输入商品名称" 
+                 data-field="name" bindinput="onInputChange"/>
+        </view>
+        <view class="form-item">
+          <text class="label">商品描述</text>
+          <textarea value="{{formData.description}}" placeholder="请输入商品描述" 
+                    data-field="description" bindinput="onInputChange"/>
+        </view>
+        <view class="form-item">
+          <text class="label">价格<text class="required">*</text></text>
+          <input type="digit" value="{{formData.price}}" placeholder="请输入价格" 
+                 data-field="price" bindinput="onInputChange"/>
+        </view>
+        <view class="form-item">
+          <text class="label">库存<text class="required">*</text></text>
+          <input type="number" value="{{formData.stock}}" placeholder="请输入库存数量" 
+                 data-field="stock" bindinput="onInputChange"/>
+        </view>
+        <view class="form-item">
+          <text class="label">商品图片</text>
+          <view class="image-uploader" bindtap="chooseImage">
+            <image wx:if="{{formData.image}}" src="{{formData.image}}" mode="aspectFill"/>
+            <view wx:else class="upload-btn">
+              <text class="plus">+</text>
+              <text>上传图片</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <button class="cancel-btn" bindtap="hideModal">取消</button>
+        <button class="confirm-btn" bindtap="submitForm">确定</button>
+      </view>
+    </view>
+  </view>
+</view> 

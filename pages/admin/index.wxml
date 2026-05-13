@@ -1,0 +1,53 @@
+<view class="container">
+  <view class="header">
+    <text class="title">管理后台</text>
+  </view>
+
+  <!-- 管理功能区 -->
+  <view class="admin-grid">
+    <view class="grid-item" bindtap="navigateTo" data-page="products">
+      <image src="/images/products.png"/>
+      <text>商品管理</text>
+    </view>
+    <view class="grid-item" bindtap="navigateTo" data-page="orders">
+      <image src="/images/orders.png"/>
+      <text>订单管理</text>
+    </view>
+    <view class="grid-item" bindtap="navigateTo" data-page="users">
+      <image src="/images/users.png"/>
+      <text>用户管理</text>
+    </view>
+    <view class="grid-item" bindtap="navigateTo" data-page="categories">
+      <image src="/images/categories.png"/>
+      <text>分类管理</text>
+    </view>
+  </view>
+
+  <!-- 数据统计 -->
+  <view class="stats-section">
+    <view class="section-title">数据统计</view>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="num">{{totalOrders || 0}}</text>
+        <text class="label">总订单</text>
+      </view>
+      <view class="stat-item">
+        <text class="num">{{totalProducts || 0}}</text>
+        <text class="label">商品数</text>
+      </view>
+      <view class="stat-item">
+        <text class="num">{{totalUsers || 0}}</text>
+        <text class="label">用户数</text>
+      </view>
+      <view class="stat-item">
+        <text class="num">{{todayOrders || 0}}</text>
+        <text class="label">今日订单</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-section">
+    <button class="logout-btn" bindtap="handleLogout">退出登录</button>
+  </view>
+</view> 

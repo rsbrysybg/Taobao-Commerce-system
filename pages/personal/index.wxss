@@ -1,0 +1,160 @@
+.container {
+  background: #f8f8f8;
+  min-height: 100vh;
+}
+
+/* 用户信息头部 */
+.user-header {
+  background: linear-gradient(to right, #07c160, #10ad7a);
+  padding: 30rpx;
+  color: #fff;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  border: 4rpx solid rgba(255,255,255,0.3);
+}
+
+.info-right {
+  margin-left: 20rpx;
+}
+
+.nickname {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+  display: block;
+}
+
+.level {
+  font-size: 24rpx;
+  opacity: 0.9;
+  background: rgba(255,255,255,0.2);
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.user-stats {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+}
+
+.stat-item {
+  flex: 1;
+}
+
+.stat-item .num {
+  font-size: 36rpx;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 6rpx;
+}
+
+.stat-item .label {
+  font-size: 24rpx;
+  opacity: 0.9;
+}
+
+/* 订单部分 */
+.section {
+  background: #fff;
+  margin: 20rpx;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.section-header .title {
+  font-size: 30rpx;
+  font-weight: bold;
+}
+
+.more {
+  color: #999;
+  font-size: 24rpx;
+}
+
+.more .arrow {
+  margin-left: 6rpx;
+}
+
+.order-types {
+  display: flex;
+  padding: 30rpx 0;
+  justify-content: space-around;
+}
+
+.type-item {
+  text-align: center;
+}
+
+.type-item image {
+  width: 60rpx;
+  height: 60rpx;
+  margin-bottom: 10rpx;
+}
+
+.type-item text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 工具栏 */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30rpx;
+  padding: 20rpx 0;
+}
+
+.tool-item {
+  text-align: center;
+}
+
+.tool-item image {
+  width: 50rpx;
+  height: 50rpx;
+  margin-bottom: 10rpx;
+}
+
+.tool-item text {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 退出登录按钮样式 */
+.logout-section {
+  padding: 40rpx 30rpx 60rpx;
+  margin-top: 20rpx;
+}
+
+.logout-btn {
+  background: #fff;
+  color: #ff4d4f;
+  font-size: 32rpx;
+  padding: 20rpx 0;
+  border-radius: 40rpx;
+  width: 90%;
+  border: 2rpx solid #ff4d4f;
+  font-weight: normal;
+}
+
+.logout-btn:active {
+  opacity: 0.8;
+} 
